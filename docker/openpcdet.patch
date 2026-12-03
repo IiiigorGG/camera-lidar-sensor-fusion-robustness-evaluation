@@ -1,0 +1,38 @@
+diff --git a/pcdet/datasets/__init__.py b/pcdet/datasets/__init__.py
+index 47c3900..8547ad6 100644
+--- a/pcdet/datasets/__init__.py
++++ b/pcdet/datasets/__init__.py
+@@ -12,7 +12,10 @@ from .waymo.waymo_dataset import WaymoDataset
+ from .pandaset.pandaset_dataset import PandasetDataset
+ from .lyft.lyft_dataset import LyftDataset
+ from .once.once_dataset import ONCEDataset
+-from .argo2.argo2_dataset import Argo2Dataset
++try:
++    from .argo2.argo2_dataset import Argo2Dataset
++except Exception:
++    Argo2Dataset = None  # optional (needs av2); unused for KITTI
+ from .custom.custom_dataset import CustomDataset
+ 
+ __all__ = {
+diff --git a/pcdet/datasets/kitti/kitti_dataset.py b/pcdet/datasets/kitti/kitti_dataset.py
+index 411bd75..ea01455 100644
+--- a/pcdet/datasets/kitti/kitti_dataset.py
++++ b/pcdet/datasets/kitti/kitti_dataset.py
+@@ -63,7 +63,7 @@ class KittiDataset(DatasetTemplate):
+     def get_lidar(self, idx):
+         lidar_file = self.root_split_path / 'velodyne' / ('%s.bin' % idx)
+         assert lidar_file.exists()
+-        return np.fromfile(str(lidar_file), dtype=np.float32).reshape(-1, 4)
++        return np.fromfile(str(lidar_file), dtype=np.float32).reshape(-1, 6)
+ 
+     def get_image(self, idx):
+         """
+@@ -479,6 +479,6 @@ if __name__ == '__main__':
+         create_kitti_infos(
+             dataset_cfg=dataset_cfg,
+             class_names=['Car', 'Pedestrian', 'Cyclist'],
+-            data_path=ROOT_DIR / 'data' / 'kitti',
+-            save_path=ROOT_DIR / 'data' / 'kitti'
++            data_path=ROOT_DIR / 'data' / 'kitti_painted',
++            save_path=ROOT_DIR / 'data' / 'kitti_painted'
+         )

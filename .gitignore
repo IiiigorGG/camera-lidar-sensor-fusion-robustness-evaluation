@@ -1,0 +1,15 @@
+data/
+output/
+outputs/
+results/
+dist/
+checkpoints/
+third_party/
+detections*/
+annotated*/
+__pycache__/
+*.pyc
+*.pth
+*.ply
+.venv/
+.DS_Store
